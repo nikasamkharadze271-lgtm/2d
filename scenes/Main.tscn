@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dx7nmm3cpjr7w"]
+
+[ext_resource type="Script" uid="uid://y0fcmoya76lo" path="res://scripts/TopDownEnvironment.gd" id="1_env"]
+[ext_resource type="Script" uid="uid://cr16n6dotph03" path="res://scripts/Player.gd" id="2_player"]
+[ext_resource type="Script" uid="uid://146cuxowgroc" path="res://scripts/ColorChaseGame.gd" id="3_game"]
+[ext_resource type="Script" uid="uid://cr4hqpt8duqdo" path="res://scripts/CameraController.gd" id="4_camera"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(27.2, 27.2)
+
+[node name="Main" type="Node2D" unique_id=2007643063]
+script = ExtResource("3_game")
+
+[node name="TopDownEnvironment" type="Node2D" parent="." unique_id=701229174]
+script = ExtResource("1_env")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=948175595]
+position = Vector2(960, 720)
+script = ExtResource("2_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1907748699]
+shape = SubResource("RectangleShape2D_player")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=2106321445]
+zoom = Vector2(1.18, 1.18)
+limit_left = 0
+limit_top = 0
+limit_right = 1920
+limit_bottom = 1440
+limit_smoothed = true
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+script = ExtResource("4_camera")
